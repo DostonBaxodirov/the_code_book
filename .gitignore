@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# manba kitob (mualliflik huquqi bilan himoyalangan) — repozitoriyga kiritilmaydi
+/source/
