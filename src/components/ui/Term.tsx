@@ -19,11 +19,12 @@ export function Term({ children, def }: { children: ReactNode; def: string }) {
         aria-describedby={open ? id : undefined}
         onFocus={() => setOpen(true)}
         onBlur={() => setOpen(false)}
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => setOpen(true)}
+        onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
       >
         {children}
       </button>
-      <span className="pointer-events-none absolute bottom-full left-1/2 z-40 mb-2 w-72 -translate-x-1/2">
+      <span className="pointer-events-none absolute bottom-full left-1/2 z-40 mb-2 w-72 max-w-[80vw] -translate-x-1/2">
         <AnimatePresence>
           {open && (
             <motion.span

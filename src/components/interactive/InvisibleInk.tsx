@@ -13,6 +13,7 @@ export function InvisibleInk() {
   const inkRef = useRef<HTMLCanvasElement | null>(null);
   const [flame, setFlame] = useState<{ x: number; y: number } | null>(null);
   const sweeping = useRef(0);
+  const lastPointer = useRef<{ x: number; y: number } | null>(null);
 
   const setup = useCallback(() => {
     const wrap = wrapRef.current;
@@ -97,25 +98,45 @@ export function InvisibleInk() {
     ctx.restore();
   };
 
+  /** Ikki nuqta orasini ham isitamiz — kadrlar kam bo‘lsa ham iz uzilmaydi. */
+  const heatLine = (from: { x: number; y: number }, to: { x: number; y: number }, passes = 1) => {
+    const dist = Math.hypot(to.x - from.x, to.y - from.y);
+    const n = Math.max(1, Math.ceil(dist / 5));
+    for (let k = 0; k <= n; k++) {
+      const x = from.x + ((to.x - from.x) * k) / n;
+      const y = from.y + ((to.y - from.y) * k) / n;
+      for (let j = 0; j < passes; j++) heat(x, y);
+    }
+  };
+
   const sweep = () => {
     const wrap = wrapRef.current;
     if (!wrap) return;
     cancelAnimationFrame(sweeping.current);
     const w = wrap.clientWidth;
+    const rows = [42, 86, 130];
+    const pointAt = (t: number) => {
+      const row = Math.min(rows.length - 1, Math.floor(t * rows.length));
+      const local = Math.min(1, t * rows.length - row);
+      const x = row % 2 === 0 ? 20 + local * (w - 40) : w - 20 - local * (w - 40);
+      return { x, y: rows[row] };
+    };
     const start = performance.now();
-    const rows = [52, 96, 140];
+    let lastT = 0;
     const step = (now: number) => {
-      const t = (now - start) / 5200;
-      if (t > 1) {
+      const t = Math.min(1, (now - start) / 5200);
+      // oxirgi kadrdan beri bosib o‘tilgan yo‘lni mayda qadamlar bilan isitamiz
+      for (let s = lastT; s < t; s += 0.0015) {
+        const p = pointAt(s);
+        heat(p.x, p.y);
+        heat(p.x, p.y);
+      }
+      lastT = t;
+      if (t >= 1) {
         setFlame(null);
         return;
       }
-      const row = Math.min(rows.length - 1, Math.floor(t * rows.length));
-      const local = (t * rows.length) % 1;
-      const x = row % 2 === 0 ? 20 + local * (w - 40) : w - 20 - local * (w - 40);
-      const y = rows[row] - 10;
-      for (let k = 0; k < 3; k++) heat(x, y);
-      setFlame({ x, y });
+      setFlame(pointAt(t));
       sweeping.current = requestAnimationFrame(step);
     };
     sweeping.current = requestAnimationFrame(step);
@@ -130,10 +151,14 @@ export function InvisibleInk() {
           const r = e.currentTarget.getBoundingClientRect();
           const x = e.clientX - r.left;
           const y = e.clientY - r.top;
+          heatLine(lastPointer.current ?? { x, y }, { x, y });
+          lastPointer.current = { x, y };
           setFlame({ x, y });
-          heat(x, y);
         }}
-        onPointerLeave={() => setFlame(null)}
+        onPointerLeave={() => {
+          setFlame(null);
+          lastPointer.current = null;
+        }}
       >
         <canvas ref={canvasRef} className="absolute inset-0" aria-label="Bo‘sh ko‘rinadigan qog‘oz. Sichqonchani ustida yurgizing." />
         {flame && (

@@ -1,7 +1,7 @@
 "use client";
 
-import { animate } from "motion/react";
-import { useMemo, useState } from "react";
+import { animate, type AnimationPlaybackControls } from "motion/react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { mulberry32 } from "@/lib/cipher";
 import { LabButton } from "@/components/ui/Lab";
 
@@ -13,6 +13,13 @@ const RY = 100;
 /** Gistiyening chopari: boshga yozilgan xabar soch o‘sgani sari yashirinadi. */
 export function ShavedHead() {
   const [weeks, setWeeks] = useState(0);
+  const anim = useRef<AnimationPlaybackControls | null>(null);
+  useEffect(() => () => anim.current?.stop(), []);
+
+  const animateTo = (target: number, duration: number) => {
+    anim.current?.stop();
+    anim.current = animate(weeks, target, { duration, onUpdate: (v) => setWeeks(v) });
+  };
   const MAX = 8;
   const p = weeks / MAX;
 
@@ -39,9 +46,6 @@ export function ShavedHead() {
           ? "Xabar deyarli yashirindi."
           : "Xabar butunlay yashirindi — chopar yo‘lga chiqishi mumkin!";
 
-  const shaveAgain = () => {
-    animate(weeks, 0, { duration: 1.2, onUpdate: (v) => setWeeks(v) });
-  };
 
   return (
     <div className="grid items-center gap-6 md:grid-cols-[320px_1fr]">
@@ -68,7 +72,7 @@ export function ShavedHead() {
         </g>
         {/* soch qopqog‘i */}
         <path
-          d={`M ${CX - RX} ${CY + 12} A ${RX} ${RY} 0 0 1 ${CX + RX} ${CY + 12} Q ${CX} ${CY - 10} ${CX - RX} ${CY + 12} Z`}
+          d={`M ${CX - RX} ${CY + 12} A ${RX} ${RY} 0 0 1 ${CX + RX} ${CY + 12} Q ${CX} ${CY + 34} ${CX - RX} ${CY + 12} Z`}
           fill="#2b1a0e"
           opacity={Math.max(0, (p - 0.35) * 1.4)}
         />
@@ -101,16 +105,19 @@ export function ShavedHead() {
             max={MAX}
             step={0.1}
             value={weeks}
-            onChange={(e) => setWeeks(Number(e.target.value))}
+            onChange={(e) => {
+              anim.current?.stop();
+              setWeeks(Number(e.target.value));
+            }}
             className="mt-3 w-full"
           />
         </label>
         <p className="mt-4 min-h-12 text-[0.95rem] text-slate-200">{stage}</p>
         <div className="mt-4 flex flex-wrap gap-3">
-          <LabButton onClick={() => animate(weeks, MAX, { duration: 2.5, onUpdate: (v) => setWeeks(v) })}>
+          <LabButton onClick={() => animateTo(MAX, 2.5)}>
             Haftalarni o‘tkazish
           </LabButton>
-          <LabButton variant="ghost" onClick={shaveAgain}>
+          <LabButton variant="ghost" onClick={() => animateTo(0, 1.2)}>
             Manzilga yetdi: boshni qirish
           </LabButton>
         </div>

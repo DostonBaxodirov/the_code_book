@@ -33,7 +33,7 @@ export function RailFence() {
             : "bg-amber/15 text-amber"
       }`}
     >
-      {step === 2 ? x.ch : step === 0 ? x.ch.toLowerCase() : x.ch.toLowerCase()}
+      {step === 2 ? x.ch : x.ch.toLowerCase()}
     </motion.span>
   );
 

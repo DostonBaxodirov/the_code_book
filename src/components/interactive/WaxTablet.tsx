@@ -89,6 +89,8 @@ export function WaxTablet() {
     const ctx = canvasRef.current?.getContext("2d");
     if (!ctx) return;
     ctx.globalCompositeOperation = "destination-out";
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = "#000";
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
     ctx.lineWidth = 38;

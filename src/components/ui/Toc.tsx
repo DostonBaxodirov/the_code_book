@@ -23,16 +23,30 @@ function useActiveSection() {
   return active;
 }
 
+function usePastHero() {
+  const [past, setPast] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setPast(window.scrollY > window.innerHeight * 0.75);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  return past;
+}
+
 export function Toc() {
   const active = useActiveSection();
+  const past = usePastHero();
   const [open, setOpen] = useState(false);
 
   return (
     <>
-      {/* Katta ekran: chap tomonda doimiy mundarija */}
+      {/* Katta ekran: chap tomonda doimiy mundarija (hero’dan keyin ko‘rinadi) */}
       <nav
         aria-label="Mundarija"
-        className="fixed top-24 left-6 z-30 hidden w-60 font-sans 2xl:block"
+        className={`fixed top-24 left-6 z-30 hidden w-60 font-sans transition-opacity duration-500 2xl:block ${
+          past ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
       >
         <p className="mb-3 text-[0.7rem] font-semibold tracking-[0.2em] text-ink-soft/70 uppercase">
           Mundarija
