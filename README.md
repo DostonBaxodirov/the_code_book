@@ -1,9 +1,14 @@
-# Shifrlar kitobi — 1-bob (o‘zbekcha interaktiv bayon)
+# Shifrlar kitobi — o‘zbekcha interaktiv bayon
 
-Saymon Singxning *The Code Book* kitobi 1-bobi («The Cipher of Mary Queen of Scots») asosida
-tayyorlangan bir sahifalik Next.js veb-ilova. Matn — so‘zma-so‘z tarjima emas, balki bob mazmunining
-o‘zbek tilida qayta hikoya qilingan bayoni: atamalar izohlari, hayotiy misollar va interaktiv
-laboratoriyalar bilan.
+Saymon Singxning *The Code Book* kitobi asosida tayyorlangan Next.js veb-ilova. Har bir bob — alohida sahifa.
+Matn so‘zma-so‘z tarjima emas, balki bob mazmunining o‘zbek tilida qayta hikoya qilingan bayoni: atamalar
+izohlari, hayotiy misollar va interaktiv laboratoriyalar bilan.
+
+| Sahifa   | Bob                                                                 |
+| -------- | ------------------------------------------------------------------- |
+| `/`      | Muqova va boblar ro‘yxati                                           |
+| `/bob/1` | 1-bob. Shotlandiya qirolichasi Meri shifri («The Cipher of Mary Queen of Scots») |
+| `/bob/2` | 2-bob. Noma’lum shifr buzuvchi («The Anonymous Codebreaker»)        |
 
 ## Ishga tushirish
 
@@ -15,14 +20,18 @@ npm run build    # production build
 
 ## Tuzilma
 
-- `src/app/page.tsx` — yagona sahifa (bob bo‘limlarini yig‘adi)
-- `src/components/sections/` — bob matni (Part1…Part6) va bosh qism (Hero)
-- `src/components/interactive/` — animatsiyali tajribalar: mum taxtacha, ko‘rinmas siyoh, skitala,
-  panjara shifri, Sezar diski, to‘liq saralash, kalit so‘z, chastotalar grafigi, shifrmatnni buzish
-  mashg‘uloti, nullar, kod va shifr, nomenklator, pivo bochkasi, maktub yo‘li, test va boshqalar
-- `src/components/ui/` — umumiy komponentlar (Section, Lab, Callout, Term, mundarija, progress)
-- `src/lib/cipher.ts` — shifrlash yordamchi funksiyalari; `src/lib/frequencies.ts` — harf chastotalari
+- `src/app/page.tsx` — bosh sahifa; `src/app/bob/1`, `src/app/bob/2` — bob sahifalari
+- `src/components/bob1/`, `src/components/bob2/` — boblar matni (Part1…) va bosh qismi (Hero)
+- `src/components/interactive/` — animatsiyali tajribalar:
+  - 1-bob: mum taxtacha, ko‘rinmas siyoh, skitala, panjara shifri, Sezar diski, to‘liq saralash, kalit so‘z,
+    chastotalar grafigi, shifrmatnni buzish mashg‘uloti, nullar, nomenklator, pivo bochkasi, maktub yo‘li…
+  - 2-bob: Alberti alifbolari, Vijener kvadrati, chastotalarning tekislanishi, telegraf (Morze), farqlar mashinasi,
+    takrorlar, Kasiski testi, ustunlarni ochish, gazeta e’lonlari, teshikchali shifr, odamchalar shifri,
+    Beyl voqeasi, kitob shifri, deklaratsiya bilan ochish, uslub tahlili…
+- `src/components/ui/` — umumiy komponentlar (ChapterHero, Section, Lab, Callout, Term, mundarija, progress, ChapterNav)
+- `src/lib/cipher.ts` — shifrlash yordamchi funksiyalari (Sezar, Vijener, Morze…);
+  `src/lib/frequencies.ts` — harf chastotalari; `src/lib/ch2data.ts` — 2-bob ma’lumotlari; `src/lib/toc.ts` — mundarijalar
 
 Texnologiyalar: Next.js 16 (App Router), React 19, Tailwind CSS 4, `motion` (animatsiyalar).
 
-`source/thecodebook.pdf` — manba kitob (ilovaga kiritilmaydi).
+`source/thecodebook.pdf` — manba kitob (repozitoriyga va ilovaga kiritilmaydi).

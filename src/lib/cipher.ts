@@ -122,3 +122,51 @@ export function mulberry32(seed: number) {
 }
 
 export const UNIVERSE_AGE_YEARS = 1.38e10;
+
+/** Kalit so‘zning faqat lotin harflari (katta). */
+export const keyLetters = (key: string) => key.toUpperCase().replace(/[^A-Z]/g, "");
+
+/**
+ * Vijener shifri. Kalit faqat harflar ustida aylanadi (bo‘sh joy va belgilar o‘zgarmaydi).
+ * Shifrlashda natija KATTA harflarda, ochishda kichik harflarda qaytadi.
+ */
+export function vigenere(text: string, key: string, decrypt = false): string {
+  const k = keyLetters(key);
+  if (!k) return decrypt ? text.toLowerCase() : text.toUpperCase();
+  let j = 0;
+  return text.replace(/[A-Za-z]/g, (ch) => {
+    const p = ALPHABET.indexOf(ch.toUpperCase());
+    const s = ALPHABET.indexOf(k[j++ % k.length]);
+    const out = ALPHABET[(p + (decrypt ? 26 - s : s)) % 26];
+    return decrypt ? out.toLowerCase() : out;
+  });
+}
+
+/** Faqat harflardan iborat satrni Vijener bilan shifrlash (KATTA harflar). */
+export function vigenereLetters(letters: string, key: string): string {
+  const k = keyLetters(key);
+  let out = "";
+  for (let i = 0; i < letters.length; i++) {
+    out += ALPHABET[(ALPHABET.indexOf(letters[i]) + ALPHABET.indexOf(k[i % k.length])) % 26];
+  }
+  return out;
+}
+
+/** Halqa bo‘yicha siljitish: shift(«A», 3) = «D». */
+export const shiftLetter = (ch: string, s: number) =>
+  ALPHABET[(((ALPHABET.indexOf(ch.toUpperCase()) + s) % 26) + 26) % 26];
+
+/** Morze alifbosi (lotin harflari va raqamlar). */
+export const MORSE: Record<string, string> = {
+  A: ".-", B: "-...", C: "-.-.", D: "-..", E: ".", F: "..-.", G: "--.", H: "....", I: "..",
+  J: ".---", K: "-.-", L: ".-..", M: "--", N: "-.", O: "---", P: ".--.", Q: "--.-", R: ".-.",
+  S: "...", T: "-", U: "..-", V: "...-", W: ".--", X: "-..-", Y: "-.--", Z: "--..",
+  "0": "-----", "1": ".----", "2": "..---", "3": "...--", "4": "....-", "5": ".....",
+  "6": "-....", "7": "--...", "8": "---..", "9": "----.",
+};
+
+/** Ikki son uchun EKUB. */
+export function gcd(a: number, b: number): number {
+  while (b) [a, b] = [b, a % b];
+  return Math.abs(a);
+}

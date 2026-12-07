@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { Quiz } from "@/components/interactive/Quiz";
+import { ChapterNav } from "@/components/ui/ChapterNav";
 import { Callout } from "@/components/ui/Callout";
 import { Lab } from "@/components/ui/Lab";
 import { Reveal } from "@/components/ui/Reveal";
@@ -74,6 +76,12 @@ export function Epilogue() {
             navbatma-navbat ishlatish. Bu yo‘l Vijener shifriga olib boradi — uni uzoq vaqt «ochib bo‘lmaydigan
             shifr» deb atashgan…
           </p>
+          <Link
+            href="/bob/2"
+            className="mt-6 inline-flex items-center gap-2 rounded-full bg-neon px-5 py-2.5 font-sans text-sm font-medium text-lab transition hover:bg-teal-200"
+          >
+            2-bobni o‘qish →
+          </Link>
         </div>
       </Reveal>
     </Section>
@@ -113,7 +121,9 @@ export function TestSection() {
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-ink/10 bg-paper-2/50 font-sans">
+    <>
+    <ChapterNav next={{ href: "/bob/2", label: "Keyingi bob", title: "2-bob. Noma’lum shifr buzuvchi" }} />
+    <footer className="mt-16 border-t border-ink/10 bg-paper-2/50 font-sans">
       <div className="mx-auto max-w-3xl px-6 py-12 text-sm leading-relaxed text-ink-soft">
         <p className="font-display text-lg font-bold text-ink">Manba haqida</p>
         <p className="mt-2">
@@ -129,5 +139,6 @@ export function Footer() {
         </p>
       </div>
     </footer>
+    </>
   );
 }

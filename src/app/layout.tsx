@@ -23,9 +23,12 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Shifrlar kitobi — 1-bob: Shotlandiya qirolichasi Meri shifri",
+  title: {
+    template: "%s · Shifrlar kitobi",
+    default: "Shifrlar kitobi — o‘zbekcha interaktiv bayon",
+  },
   description:
-    "Saymon Singxning «The Code Book» kitobi 1-bobining o‘zbek tilidagi interaktiv bayoni: steganografiya, Sezar shifri, al-Kindiy va chastotalar tahlili, Babington fitnasi.",
+    "Saymon Singxning «The Code Book» kitobi boblarining o‘zbek tilidagi interaktiv bayoni: shifrlar tarixi, hayotiy misollar va animatsiyali tajribalar.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

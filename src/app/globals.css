@@ -74,8 +74,9 @@ body {
   background: color-mix(in oklab, var(--color-crimson) 25%, transparent);
 }
 
-/* ---------- Kitob matni ---------- */
-.chapter p {
+/* ---------- Kitob matni ----------
+   Faqat bo‘limning o‘z paragraflari: laboratoriya va izohlar ichidagi <p> lar Tailwind klasslari bilan boshqariladi. */
+.chapter > p {
   font-size: 1.125rem;
   line-height: 1.9;
   margin: 1.1em 0;

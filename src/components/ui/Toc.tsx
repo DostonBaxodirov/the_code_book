@@ -2,12 +2,12 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
-import { TOC } from "@/lib/toc";
+import type { TocItem } from "@/lib/toc";
 
-function useActiveSection() {
+function useActiveSection(items: readonly TocItem[]) {
   const [active, setActive] = useState<string>("");
   useEffect(() => {
-    const els = TOC.map((t) => document.getElementById(t.id)).filter(Boolean) as HTMLElement[];
+    const els = items.map((t) => document.getElementById(t.id)).filter(Boolean) as HTMLElement[];
     const obs = new IntersectionObserver(
       (entries) => {
         const visible = entries
@@ -19,7 +19,7 @@ function useActiveSection() {
     );
     els.forEach((el) => obs.observe(el));
     return () => obs.disconnect();
-  }, []);
+  }, [items]);
   return active;
 }
 
@@ -34,8 +34,8 @@ function usePastHero() {
   return past;
 }
 
-export function Toc() {
-  const active = useActiveSection();
+export function Toc({ items }: { items: readonly TocItem[] }) {
+  const active = useActiveSection(items);
   const past = usePastHero();
   const [open, setOpen] = useState(false);
 
@@ -52,7 +52,7 @@ export function Toc() {
           Mundarija
         </p>
         <ol className="space-y-0.5 border-l border-ink/10">
-          {TOC.map((t, i) => {
+          {items.map((t, i) => {
             const on = t.id === active;
             return (
               <li key={t.id} className="relative">
@@ -87,7 +87,7 @@ export function Toc() {
               exit={{ opacity: 0, y: 8, scale: 0.97 }}
               className="mb-3 max-h-[70vh] w-72 overflow-auto rounded-2xl border border-ink/10 bg-paper/95 p-3 shadow-2xl backdrop-blur"
             >
-              {TOC.map((t, i) => (
+              {items.map((t, i) => (
                 <li key={t.id}>
                   <a
                     href={`#${t.id}`}

@@ -3,7 +3,9 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 
-const QUESTIONS: { q: string; options: string[]; answer: number; why: string }[] = [
+export type QuizQuestion = { q: string; options: string[]; answer: number; why: string };
+
+export const QUESTIONS_1: QuizQuestion[] = [
   {
     q: "Demarat mum taxtacha ostiga xabar yozdi. Bu qaysi usul?",
     options: ["Kriptografiya", "Steganografiya", "Transpozitsiya", "Kod"],
@@ -58,7 +60,13 @@ const QUESTIONS: { q: string; options: string[]; answer: number; why: string }[]
   },
 ];
 
-export function Quiz() {
+export function Quiz({
+  questions: QUESTIONS = QUESTIONS_1,
+  perfect = "Ajoyib! Siz haqiqiy kriptoanalitiksiz — Felippes ham sizga havas qilardi.",
+}: {
+  questions?: QuizQuestion[];
+  perfect?: string;
+}) {
   const [answers, setAnswers] = useState<(number | null)[]>(QUESTIONS.map(() => null));
   const score = answers.filter((a, i) => a === QUESTIONS[i].answer).length;
   const finished = answers.every((a) => a !== null);
@@ -126,8 +134,8 @@ export function Quiz() {
             </p>
             <p className="mt-1 text-sm text-slate-300">
               {score === QUESTIONS.length
-                ? "Ajoyib! Siz haqiqiy kriptoanalitiksiz — Felippes ham sizga havas qilardi."
-                : score >= 5
+                ? perfect
+                : score >= QUESTIONS.length - 2
                   ? "Yaxshi natija! Bir-ikki bo‘limni qayta ko‘rib chiqsangiz, mukammal bo‘ladi."
                   : "Yomon emas! Laboratoriyalarni yana bir bor sinab ko‘ring — amaliyot eng yaxshi ustoz."}
             </p>

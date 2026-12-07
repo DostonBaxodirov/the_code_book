@@ -1,10 +1,11 @@
+import Link from "next/link";
 import { ScrambleText } from "@/components/interactive/ScrambleText";
 import { mulberry32 } from "@/lib/cipher";
 
 const FLOAT_GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ§¶∆ΦΨΩ‡†◊∑";
 
-function floating() {
-  const rnd = mulberry32(1586);
+function floating(seed: number) {
+  const rnd = mulberry32(seed);
   return Array.from({ length: 46 }, (_, i) => ({
     ch: FLOAT_GLYPHS[Math.floor(rnd() * FLOAT_GLYPHS.length)],
     left: `${(rnd() * 100).toFixed(2)}%`,
@@ -17,16 +18,30 @@ function floating() {
   }));
 }
 
-export function Hero() {
-  const glyphs = floating();
+/** Har bir bob uchun umumiy bosh qism: suzuvchi shifr belgilari, sarlavha va «o‘qishni boshlash». */
+export function ChapterHero({
+  chapter,
+  title,
+  blurb,
+  startId,
+  seed,
+  glyphColor = "text-neon",
+}: {
+  chapter: string;
+  title: string;
+  blurb: string;
+  startId: string;
+  seed: number;
+  glyphColor?: string;
+}) {
+  const glyphs = floating(seed);
   return (
     <header className="relative isolate overflow-hidden bg-lab text-paper">
-      {/* Suzuvchi shifr belgilar */}
       <div aria-hidden className="absolute inset-0 -z-10">
         {glyphs.map((g) => (
           <span
             key={g.key}
-            className="absolute animate-float font-mono text-neon"
+            className={`absolute animate-float font-mono ${glyphColor}`}
             style={{
               left: g.left,
               top: g.top,
@@ -42,6 +57,16 @@ export function Hero() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(16,19,26,0.75)_60%,#10131a_100%)]" />
       </div>
 
+      <Link
+        href="/"
+        className="absolute top-5 left-5 z-10 inline-flex items-center gap-2 rounded-full border border-slate-700 bg-lab/60 px-4 py-2 font-sans text-xs text-slate-300 backdrop-blur transition hover:border-neon/50 hover:text-neon"
+      >
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M15 18 9 12l6-6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        Barcha boblar
+      </Link>
+
       <div className="mx-auto flex min-h-[92vh] max-w-4xl flex-col items-center justify-center px-6 py-24 text-center">
         <p className="mb-6 font-mono text-xs tracking-[0.35em] text-neon/80 uppercase">
           Saymon Singx · «The Code Book» asosida
@@ -51,32 +76,34 @@ export function Hero() {
         </h1>
         <div className="my-8 flex items-center gap-4 text-gold">
           <span className="h-px w-16 bg-gold/60" />
-          <span className="font-display text-lg italic">1-bob</span>
+          <span className="font-display text-lg italic">{chapter}</span>
           <span className="h-px w-16 bg-gold/60" />
         </div>
         <h2 className="font-display text-3xl leading-tight font-semibold text-paper sm:text-5xl">
-          <ScrambleText text="Shotlandiya qirolichasi Meri shifri" delay={700} duration={2200} />
+          <ScrambleText text={title} delay={700} duration={2200} />
         </h2>
-        <p className="mt-6 max-w-2xl font-serif text-lg leading-relaxed text-slate-300">
-          Kriptografiyaning tug‘ilishi, almashtirish shifri va chastotalar tahlili yordamida shifrni
-          buzish san’atining ixtiro qilinishi haqida — o‘zbek tilida, hayotiy misollar va interaktiv
-          tajribalar bilan.
-        </p>
+        <p className="mt-6 max-w-2xl font-serif text-lg leading-relaxed text-slate-300">{blurb}</p>
 
         <a
-          href="#prolog"
+          href={`#${startId}`}
           className="group mt-12 inline-flex items-center gap-3 rounded-full border border-neon/40 px-6 py-3 font-sans text-sm text-neon transition hover:bg-neon hover:text-lab"
         >
           O‘qishni boshlash
-          <svg viewBox="0 0 24 24" className="h-4 w-4 transition group-hover:translate-y-0.5" fill="none" stroke="currentColor" strokeWidth="2">
+          <svg
+            viewBox="0 0 24 24"
+            className="h-4 w-4 transition group-hover:translate-y-0.5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
             <path d="M12 5v14m0 0-6-6m6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </a>
 
         <p className="mt-16 max-w-xl font-sans text-xs leading-relaxed text-slate-500">
-          Diqqat: bu sahifa kitobning so‘zma-so‘z tarjimasi emas. Bu — 1-bob mazmunining o‘quv
-          maqsadida o‘z so‘zlarimiz bilan qayta hikoya qilingan, izohlar va tajribalar bilan
-          boyitilgan o‘zbekcha bayoni.
+          Diqqat: bu sahifa kitobning so‘zma-so‘z tarjimasi emas. Bu — {chapter} mazmunining o‘quv
+          maqsadida o‘z so‘zlarimiz bilan qayta hikoya qilingan, izohlar va tajribalar bilan boyitilgan
+          o‘zbekcha bayoni.
         </p>
       </div>
     </header>
