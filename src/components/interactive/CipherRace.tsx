@@ -3,8 +3,10 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 
+export type RaceEvent = { year: string; t: string; d: string; score: number; side: "c" | "b" };
+
 /** score: −100 (buzuvchilar mutlaq ustun) … +100 (yaratuvchilar mutlaq ustun) */
-const EVENTS = [
+const EVENTS: readonly RaceEvent[] = [
   { year: "mil. av. V asr", t: "Steganografiya va oddiy shifrlar", d: "Xabarni yashirish yoki harflarni almashtirish dushmanni chalg‘itish uchun yetarli.", score: 55, side: "c" },
   { year: "IX asr", t: "Al-Kindiy: chastotalar tahlili", d: "Monoalifboli shifr yengildi. Endi har qanday oddiy almashtirish ochiladi.", score: -60, side: "b" },
   { year: "1587", t: "Meri Styuartning qatli", d: "Nomenklator ham chastotalar tahliliga bas kela olmadi.", score: -75, side: "b" },
@@ -12,12 +14,12 @@ const EVENTS = [
   { year: "1840-yillar", t: "Telegraf davri", d: "Savdogarlar Vijener shifriga ishonadi: «le chiffre indéchiffrable».", score: 85, side: "c" },
   { year: "1854 / 1863", t: "Bebbij va Kasiski", d: "Takrorlar → kalit uzunligi → ustunlar → chastotalar. Ochilmas shifr ochildi.", score: -80, side: "b" },
   { year: "1885", t: "Beyl shifrlari", d: "Yagona kalit matnli kitob shifri hanuz bardosh bermoqda — lekin bu kundalik aloqa uchun yaramaydi.", score: -45, side: "b" },
-] as const;
+];
 
 /** Shifr yaratuvchilar va buzuvchilar o‘rtasidagi «arqon tortish». */
-export function CipherRace() {
-  const [i, setI] = useState(EVENTS.length - 1);
-  const e = EVENTS[i];
+export function CipherRace({ events = EVENTS }: { events?: readonly RaceEvent[] }) {
+  const [i, setI] = useState(events.length - 1);
+  const e = events[i];
   const pos = 50 + e.score / 2; // 0…100 %
 
   return (
@@ -38,9 +40,9 @@ export function CipherRace() {
         </motion.div>
       </div>
 
-      <input type="range" min={0} max={EVENTS.length - 1} value={i} onChange={(ev) => setI(Number(ev.target.value))} className="mt-4 w-full" aria-label="Tarixiy voqea" />
+      <input type="range" min={0} max={events.length - 1} value={i} onChange={(ev) => setI(Number(ev.target.value))} className="mt-4 w-full" aria-label="Tarixiy voqea" />
       <div className="mt-1 flex justify-between font-mono text-[0.6rem] text-slate-500">
-        {EVENTS.map((x, k) => (
+        {events.map((x, k) => (
           <button key={k} type="button" onClick={() => setI(k)} className={k === i ? "text-amber" : "hover:text-white"}>
             {k + 1}
           </button>

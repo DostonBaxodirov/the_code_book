@@ -9,6 +9,7 @@ izohlari, hayotiy misollar va interaktiv laboratoriyalar bilan.
 | `/`      | Muqova va boblar ro‘yxati                                           |
 | `/bob/1` | 1-bob. Shotlandiya qirolichasi Meri shifri («The Cipher of Mary Queen of Scots») |
 | `/bob/2` | 2-bob. Noma’lum shifr buzuvchi («The Anonymous Codebreaker»)        |
+| `/bob/3` | 3-bob. Maxfiylikning mexanizatsiyasi («The Mechanization of Secrecy») |
 
 ## Ishga tushirish
 
@@ -20,17 +21,21 @@ npm run build    # production build
 
 ## Tuzilma
 
-- `src/app/page.tsx` — bosh sahifa; `src/app/bob/1`, `src/app/bob/2` — bob sahifalari
-- `src/components/bob1/`, `src/components/bob2/` — boblar matni (Part1…) va bosh qismi (Hero)
+- `src/app/page.tsx` — bosh sahifa; `src/app/bob/1`, `src/app/bob/2`, `src/app/bob/3` — bob sahifalari
+- `src/components/bob1/`, `src/components/bob2/`, `src/components/bob3/` — boblar matni (Part1…) va bosh qismi (Hero)
 - `src/components/interactive/` — animatsiyali tajribalar:
   - 1-bob: mum taxtacha, ko‘rinmas siyoh, skitala, panjara shifri, Sezar diski, to‘liq saralash, kalit so‘z,
     chastotalar grafigi, shifrmatnni buzish mashg‘uloti, nullar, nomenklator, pivo bochkasi, maktub yo‘li…
   - 2-bob: Alberti alifbolari, Vijener kvadrati, chastotalarning tekislanishi, telegraf (Morze), farqlar mashinasi,
     takrorlar, Kasiski testi, ustunlarni ochish, gazeta e’lonlari, teshikchali shifr, odamchalar shifri,
     Beyl voqeasi, kitob shifri, deklaratsiya bilan ochish, uslub tahlili…
+  - 3-bob: sim va radio, Tsimmerman telegrammasi, bo‘sh otkritka, Alberti diski, aylanuvchi skrembler, rotorlar
+    spidometri, uch rotor va reflektor, to‘liq Enigma simulyatori, kalitlar kalkulyatori, kun/xabar kaliti,
+    Reyevski zanjirlari, bombalar qidiruvi, beshtadan uchta rotor, cillylar, krib, Ultra dilemmasi…
 - `src/components/ui/` — umumiy komponentlar (ChapterHero, Section, Lab, Callout, Term, mundarija, progress, ChapterNav)
 - `src/lib/cipher.ts` — shifrlash yordamchi funksiyalari (Sezar, Vijener, Morze…);
-  `src/lib/frequencies.ts` — harf chastotalari; `src/lib/ch2data.ts` — 2-bob ma’lumotlari; `src/lib/toc.ts` — mundarijalar
+  `src/lib/frequencies.ts` — harf chastotalari; `src/lib/ch2data.ts` — 2-bob ma’lumotlari; `src/lib/toc.ts` — mundarijalar;
+  `src/lib/enigma.ts` — «Enigma I» modeli (I–V rotorlar, «B» reflektori, plata, Reyevski zanjirlari)
 
 Texnologiyalar: Next.js 16 (App Router), React 19, Tailwind CSS 4, `motion` (animatsiyalar).
 

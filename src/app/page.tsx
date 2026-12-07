@@ -21,6 +21,15 @@ const CHAPTERS = [
     tags: ["Vijener kvadrati", "Kasiski testi", "Telegraf", "Kitob shifri"],
     era: "1460 — 1885",
   },
+  {
+    n: "3",
+    href: "/bob/3",
+    title: "Maxfiylikning mexanizatsiyasi",
+    blurb:
+      "Radio va Tsimmerman telegrammasi, «Enigma» shifrlash mashinasi, Reyevskining zanjirlari, Bletchli-park va Alan Tyuringning bombalari.",
+    tags: ["Enigma simulyatori", "Reyevski zanjirlari", "Bomba", "Krib"],
+    era: "1894 — 1945",
+  },
 ];
 
 /** Kitobning bosh sahifasi: muqova va boblar ro‘yxati. */
@@ -89,10 +98,10 @@ export default function Home() {
               </span>
             </Link>
           ))}
-          <div className="rounded-2xl border border-dashed border-lab-3 p-7 md:col-span-2">
-            <p className="font-mono text-xs tracking-[0.25em] text-slate-500 uppercase">3-bob · tez orada</p>
-            <p className="mt-2 font-display text-2xl font-bold text-slate-400">Maxfiylikning mexanizatsiyasi</p>
-            <p className="mt-2 font-serif text-slate-500">Tsimmerman telegrammasi, «Enigma» mashinasi va ikki jahon urushi.</p>
+          <div className="flex flex-col justify-center rounded-2xl border border-dashed border-lab-3 p-7">
+            <p className="font-mono text-xs tracking-[0.25em] text-slate-500 uppercase">4-bob · tez orada</p>
+            <p className="mt-2 font-display text-2xl font-bold text-slate-400">Til to‘sig‘i</p>
+            <p className="mt-2 font-serif text-slate-500">Navaxo «kod so‘zlovchilari» va Misr iyerogliflarining ochilishi.</p>
           </div>
         </div>
 

@@ -34,3 +34,26 @@ export const TOC_2: readonly TocItem[] = [
   { id: "lugat", title: "Atamalar lug‘ati" },
   { id: "test", title: "O‘zingizni sinang" },
 ];
+
+export const TOC_3: readonly TocItem[] = [
+  { id: "radio", title: "Simsiz aloqa: Markoni radiosi" },
+  { id: "tsimmerman", title: "Tsimmerman telegrammasi" },
+  { id: "xona-40", title: "40-xona va Admiral Xollning seyfi" },
+  { id: "disk", title: "Albertining shifr diski" },
+  { id: "enigma", title: "Sherbius va «Enigma»" },
+  { id: "rotorlar", title: "Rotorlar va reflektor" },
+  { id: "kalitlar", title: "10 kvadrillion kalit" },
+  { id: "shmidt", title: "Xoin: Hans-Tilo Shmidt" },
+  { id: "kun-kaliti", title: "Kun kaliti va xabar kaliti" },
+  { id: "reyevski", title: "Reyevski zanjirlari" },
+  { id: "katalog", title: "Barmoq izlari katalogi" },
+  { id: "bomba", title: "Bombalar va Langerning siri" },
+  { id: "varshava", title: "Varshavadagi sovg‘a" },
+  { id: "bletchli", title: "Bletchli-park" },
+  { id: "tyuring", title: "Alan Tyuring va kriblar" },
+  { id: "ultra", title: "«Ultra» siri" },
+  { id: "sukut", title: "O‘ttiz yillik sukut" },
+  { id: "xotima", title: "Xotima va saboqlar" },
+  { id: "lugat", title: "Atamalar lug‘ati" },
+  { id: "test", title: "O‘zingizni sinang" },
+];
