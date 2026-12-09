@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CipherRace, type RaceEvent } from "@/components/interactive/CipherRace";
 import { Quiz, type QuizQuestion } from "@/components/interactive/Quiz";
 import { Callout } from "@/components/ui/Callout";
@@ -149,6 +150,12 @@ export function Epilogue3() {
             shifr o‘rniga… <b className="text-neon">til</b>dan foydalanishdi: navaxo hindulari — «kod so‘zlovchilar». Noma’lum tillarning
             «buzib bo‘lmasligi» va Misr iyerogliflarining ochilishi — oldinda.
           </p>
+          <Link
+            href="/bob/4"
+            className="mt-6 inline-flex items-center gap-2 rounded-lg bg-neon px-4 py-2 font-sans text-sm font-medium text-lab transition hover:bg-teal-200"
+          >
+            4-bobni o‘qish <span aria-hidden>→</span>
+          </Link>
         </div>
       </Reveal>
     </Section>
@@ -189,7 +196,10 @@ export function TestSection3() {
 export function Footer3() {
   return (
     <>
-      <ChapterNav prev={{ href: "/bob/2", label: "Oldingi bob", title: "2-bob. Noma’lum shifr buzuvchi" }} />
+      <ChapterNav
+        prev={{ href: "/bob/2", label: "Oldingi bob", title: "2-bob. Noma’lum shifr buzuvchi" }}
+        next={{ href: "/bob/4", label: "Keyingi bob", title: "4-bob. Til to‘sig‘i" }}
+      />
       <footer className="mt-16 border-t border-ink/10 bg-paper-2/50 font-sans">
         <div className="mx-auto max-w-3xl px-6 py-12 text-sm leading-relaxed text-ink-soft">
           <p className="font-display text-lg font-bold text-ink">Manba haqida</p>

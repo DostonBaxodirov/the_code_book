@@ -57,3 +57,27 @@ export const TOC_3: readonly TocItem[] = [
   { id: "lugat", title: "Atamalar lug‘ati" },
   { id: "test", title: "O‘zingizni sinang" },
 ];
+
+export const TOC_4: readonly TocItem[] = [
+  { id: "midway", title: "Midway: razvedka g‘alabasi" },
+  { id: "jangal", title: "Jangalda shifrlashga vaqt yo‘q" },
+  { id: "jonston", title: "Filipp Jonstonning g‘oyasi" },
+  { id: "kod-lugati", title: "Choktav saboqi va harbiy lug‘at" },
+  { id: "alifbo", title: "Navaxo kod alifbosi" },
+  { id: "sinov", title: "Xotiradagi kod" },
+  { id: "gvadalkanal", title: "Gvadalkanal: «oq silindr» bilan poyga" },
+  { id: "saypan", title: "Saypan: soxtalashtirib bo‘lmaydigan ovoz" },
+  { id: "na-dene", title: "Na-Dene: bitta fe’l — butun gap" },
+  { id: "ivodzima", title: "Ivo-Dzima va unutilgan qahramonlar" },
+  { id: "qadimgi", title: "Yo‘qolgan tillar" },
+  { id: "misr", title: "Uch yozuv va ularning o‘limi" },
+  { id: "kirxer", title: "Kirxerning sehrli tarjimalari" },
+  { id: "rozetta", title: "Rozetta toshi" },
+  { id: "yang", title: "«Fenomen» Yang va kartush" },
+  { id: "shampolyon", title: "Shampolyon: Kleopatra va Iskandar" },
+  { id: "ramzes", title: "«Je tiens l’affaire!» — Ramzes" },
+  { id: "meros", title: "Shampolyon merosi" },
+  { id: "xotima", title: "Xotima va saboqlar" },
+  { id: "lugat", title: "Atamalar lug‘ati" },
+  { id: "test", title: "O‘zingizni sinang" },
+];

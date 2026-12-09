@@ -30,6 +30,15 @@ const CHAPTERS = [
     tags: ["Enigma simulyatori", "Reyevski zanjirlari", "Bomba", "Krib"],
     era: "1894 — 1945",
   },
+  {
+    n: "4",
+    href: "/bob/4",
+    title: "Til to‘sig‘i",
+    blurb:
+      "Navaxo «kod so‘zlovchilari» va hech qachon buzilmagan kod, Rozetta toshi, Tomas Yang va Shampolyon Misr iyerogliflarini qanday ochgani.",
+    tags: ["Navaxo kodi", "Rozetta toshi", "Kartushlar", "Rebus"],
+    era: "mil. av. 3000 — 1945",
+  },
 ];
 
 /** Kitobning bosh sahifasi: muqova va boblar ro‘yxati. */
@@ -99,9 +108,9 @@ export default function Home() {
             </Link>
           ))}
           <div className="flex flex-col justify-center rounded-2xl border border-dashed border-lab-3 p-7">
-            <p className="font-mono text-xs tracking-[0.25em] text-slate-500 uppercase">4-bob · tez orada</p>
-            <p className="mt-2 font-display text-2xl font-bold text-slate-400">Til to‘sig‘i</p>
-            <p className="mt-2 font-serif text-slate-500">Navaxo «kod so‘zlovchilari» va Misr iyerogliflarining ochilishi.</p>
+            <p className="font-mono text-xs tracking-[0.25em] text-slate-500 uppercase">5-bob · tez orada</p>
+            <p className="mt-2 font-display text-2xl font-bold text-slate-400">Alisa va Bob ommaga chiqadi</p>
+            <p className="mt-2 font-serif text-slate-500">Kalit taqsimlash muammosi va ochiq kalitli kriptografiyaning tug‘ilishi.</p>
           </div>
         </div>
 
