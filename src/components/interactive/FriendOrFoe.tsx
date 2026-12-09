@@ -23,8 +23,9 @@ export function FriendOrFoe() {
   const [results, setResults] = useState<Result[]>([]);
   const [last, setLast] = useState<Result | null>(null);
 
-  const m = ROUNDS[i];
-  const over = results.length === ROUNDS.length;
+  // oxirgi xabar izohi ko‘rinib turishi uchun natija faqat «Natija →» bosilgandan keyin chiqadi
+  const over = i >= ROUNDS.length;
+  const m = ROUNDS[Math.min(i, ROUNDS.length - 1)];
 
   function decide(obey: boolean) {
     const r: Result = obey === m.friend ? "ok" : m.friend ? "friendly-fire" : "fooled";

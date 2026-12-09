@@ -4,10 +4,11 @@ import { mulberry32 } from "@/lib/cipher";
 
 const FLOAT_GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ§¶∆ΦΨΩ‡†◊∑";
 
-function floating(seed: number) {
+function floating(seed: number, glyphs: string) {
   const rnd = mulberry32(seed);
+  const pool = [...glyphs];
   return Array.from({ length: 46 }, (_, i) => ({
-    ch: FLOAT_GLYPHS[Math.floor(rnd() * FLOAT_GLYPHS.length)],
+    ch: pool[Math.floor(rnd() * pool.length)],
     left: `${(rnd() * 100).toFixed(2)}%`,
     top: `${(rnd() * 100).toFixed(2)}%`,
     size: 14 + Math.round(rnd() * 34),
@@ -26,6 +27,7 @@ export function ChapterHero({
   startId,
   seed,
   glyphColor = "text-neon",
+  glyphs = FLOAT_GLYPHS,
 }: {
   chapter: string;
   title: string;
@@ -33,12 +35,14 @@ export function ChapterHero({
   startId: string;
   seed: number;
   glyphColor?: string;
+  /** Fonda suzib yuradigan belgilar to‘plami. */
+  glyphs?: string;
 }) {
-  const glyphs = floating(seed);
+  const floatingGlyphs = floating(seed, glyphs);
   return (
     <header className="relative isolate overflow-hidden bg-lab text-paper">
       <div aria-hidden className="absolute inset-0 -z-10">
-        {glyphs.map((g) => (
+        {floatingGlyphs.map((g) => (
           <span
             key={g.key}
             className={`absolute animate-float font-mono ${glyphColor}`}

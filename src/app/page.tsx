@@ -39,6 +39,15 @@ const CHAPTERS = [
     tags: ["Navaxo kodi", "Rozetta toshi", "Kartushlar", "Rebus"],
     era: "mil. av. 3000 — 1945",
   },
+  {
+    n: "5",
+    href: "/bob/5",
+    title: "Alisa va Bob ommaga chiqadi",
+    blurb:
+      "Colossus va kompyuter shifrlari, kalit taqsimlash muammosi, Diffi va Hellmanning asimmetrik kaliti, RSA va GCHQ da o‘nlab yillar yashirilgan kashfiyot.",
+    tags: ["Colossus", "Kalit taqsimlash", "Ochiq kalit", "RSA"],
+    era: "1943 — 1997",
+  },
 ];
 
 /** Kitobning bosh sahifasi: muqova va boblar ro‘yxati. */
@@ -108,9 +117,9 @@ export default function Home() {
             </Link>
           ))}
           <div className="flex flex-col justify-center rounded-2xl border border-dashed border-lab-3 p-7">
-            <p className="font-mono text-xs tracking-[0.25em] text-slate-500 uppercase">5-bob · tez orada</p>
-            <p className="mt-2 font-display text-2xl font-bold text-slate-400">Alisa va Bob ommaga chiqadi</p>
-            <p className="mt-2 font-serif text-slate-500">Kalit taqsimlash muammosi va ochiq kalitli kriptografiyaning tug‘ilishi.</p>
+            <p className="font-mono text-xs tracking-[0.25em] text-slate-500 uppercase">6-bob · tez orada</p>
+            <p className="mt-2 font-display text-2xl font-bold text-slate-400">Ancha yaxshi maxfiylik</p>
+            <p className="mt-2 font-serif text-slate-500">Fil Zimmermann va PGP, maxfiylik siyosati va buzib bo‘lmas kodni izlash.</p>
           </div>
         </div>
 

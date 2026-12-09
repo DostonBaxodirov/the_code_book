@@ -81,3 +81,28 @@ export const TOC_4: readonly TocItem[] = [
   { id: "lugat", title: "Atamalar lug‘ati" },
   { id: "test", title: "O‘zingizni sinang" },
 ];
+
+export const TOC_5: readonly TocItem[] = [
+  { id: "colossus", title: "Colossus: dasturlanadigan birinchi mashina" },
+  { id: "bitlar", title: "Kompyuter qanday shifrlaydi" },
+  { id: "kompyuterlar", title: "Kompyuter hammaga yetib boradi" },
+  { id: "kalit", title: "Kalit taqsimlash muammosi" },
+  { id: "diffi", title: "Uitfild Diffi: birinchi kiberpank" },
+  { id: "hellman", title: "Diffi, Hellman va Merkle" },
+  { id: "alisa", title: "Alisa, Bob, Eva va ikki qulfli quti" },
+  { id: "asimmetrik", title: "Diffi g‘oyasi: asimmetrik kalit" },
+  { id: "bir-tomonlama", title: "Bir tomonlama funksiyalar" },
+  { id: "modul", title: "Soat arifmetikasi" },
+  { id: "qulf", title: "Kalitli qulf" },
+  { id: "rsa", title: "Rivest, Shamir, Adleman" },
+  { id: "tub-sonlar", title: "N = p × q: tub sonlar qulfi" },
+  { id: "rsa-ichida", title: "RSA ichkaridan" },
+  { id: "gardner", title: "Gardnerning chaqirig‘i" },
+  { id: "ellis", title: "Maxfiy tarix: Jeyms Ellis" },
+  { id: "koks", title: "Klifford Koks: yarim soatlik kashfiyot" },
+  { id: "uilyamson", title: "Malkolm Uilyamson va kalit almashuvi" },
+  { id: "etirof", title: "Kech kelgan e’tirof" },
+  { id: "xotima", title: "Xotima va saboqlar" },
+  { id: "lugat", title: "Atamalar lug‘ati" },
+  { id: "test", title: "O‘zingizni sinang" },
+];

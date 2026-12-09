@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CipherRace, type RaceEvent } from "@/components/interactive/CipherRace";
 import { Quiz, type QuizQuestion } from "@/components/interactive/Quiz";
 import { Callout } from "@/components/ui/Callout";
@@ -151,6 +152,12 @@ export function Epilogue4() {
             almashishi kerak. Enigma uchun kod kitoblari, navaxolar uchun esa oylab yod olingan lug‘at kerak edi. Kompyuterlar davrida bu «kalit taqsimlash
             muammosi» hal qilib bo‘lmaydigandek tuyulardi — toki 1970-yillarda bir guruh olimlar kalitni umuman uchrashmasdan kelishib olish yo‘lini topmaguncha.
           </p>
+          <Link
+            href="/bob/5"
+            className="mt-6 inline-flex items-center gap-2 rounded-lg bg-neon px-4 py-2 font-sans text-sm font-medium text-lab transition hover:bg-teal-200"
+          >
+            5-bobni o‘qish <span aria-hidden>→</span>
+          </Link>
         </div>
       </Reveal>
     </Section>
@@ -191,7 +198,10 @@ export function TestSection4() {
 export function Footer4() {
   return (
     <>
-      <ChapterNav prev={{ href: "/bob/3", label: "Oldingi bob", title: "3-bob. Maxfiylikning mexanizatsiyasi" }} />
+      <ChapterNav
+        prev={{ href: "/bob/3", label: "Oldingi bob", title: "3-bob. Maxfiylikning mexanizatsiyasi" }}
+        next={{ href: "/bob/5", label: "Keyingi bob", title: "5-bob. Alisa va Bob ommaga chiqadi" }}
+      />
       <footer className="mt-16 border-t border-ink/10 bg-paper-2/50 font-sans">
         <div className="mx-auto max-w-3xl px-6 py-12 text-sm leading-relaxed text-ink-soft">
           <p className="font-display text-lg font-bold text-ink">Manba haqida</p>
