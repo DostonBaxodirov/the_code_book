@@ -132,3 +132,13 @@ export const TOC_6: readonly TocItem[] = [
   { id: "lugat", title: "Atamalar lug‘ati" },
   { id: "test", title: "O‘zingizni sinang" },
 ];
+
+/** Bob raqami bo‘yicha mundarijalar (o‘qish joyini saqlash va ko‘rsatish uchun). */
+export const TOCS: Readonly<Record<string, readonly TocItem[]>> = {
+  "1": TOC_1,
+  "2": TOC_2,
+  "3": TOC_3,
+  "4": TOC_4,
+  "5": TOC_5,
+  "6": TOC_6,
+};

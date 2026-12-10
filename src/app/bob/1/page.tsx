@@ -5,6 +5,7 @@ import { Arabs, Practice } from "@/components/bob1/Part3";
 import { Renaissance } from "@/components/bob1/Part4";
 import { Babington } from "@/components/bob1/Part5";
 import { Epilogue, Footer, Glossary, TestSection } from "@/components/bob1/Part6";
+import { ReadingMemory } from "@/components/ui/ReadingMemory";
 import { ReadingProgress } from "@/components/ui/ReadingProgress";
 import { Toc } from "@/components/ui/Toc";
 import { TOC_1 } from "@/lib/toc";
@@ -20,6 +21,7 @@ export default function ChapterOnePage() {
   return (
     <>
       <ReadingProgress />
+      <ReadingMemory chapter="1" items={TOC_1} />
       <Hero />
       <Toc items={TOC_1} />
       <main className="mx-auto max-w-3xl px-5 pb-10 sm:px-6">

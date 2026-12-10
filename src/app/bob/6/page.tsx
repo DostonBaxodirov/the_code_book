@@ -6,6 +6,7 @@ import { CommerceSection, DebateSection, EchelonSection, PrivacySection } from "
 import { EscrowSection, FreedomSection, PendulumSection } from "@/components/bob6/Part4";
 import { DistanceSection, EndOfWarSection, GoldenAgeSection, PostQuantumSection, QuantumSection } from "@/components/bob6/Part5";
 import { ChallengeSection, Epilogue6, Footer6, Glossary6, TestSection6 } from "@/components/bob6/Part6";
+import { ReadingMemory } from "@/components/ui/ReadingMemory";
 import { ReadingProgress } from "@/components/ui/ReadingProgress";
 import { Toc } from "@/components/ui/Toc";
 import { TOC_6 } from "@/lib/toc";
@@ -20,6 +21,7 @@ export default function ChapterSixPage() {
   return (
     <>
       <ReadingProgress />
+      <ReadingMemory chapter="6" items={TOC_6} />
       <Hero6 />
       <Toc items={TOC_6} />
       <main className="mx-auto max-w-3xl px-5 pb-10 sm:px-6">

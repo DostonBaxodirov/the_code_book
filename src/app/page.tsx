@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ScrambleText } from "@/components/interactive/ScrambleText";
+import { ResumeReading } from "@/components/ui/ResumeReading";
 import { ALPHABET } from "@/lib/cipher";
 
 const CHAPTERS = [
@@ -96,6 +97,8 @@ export default function Home() {
           Shifrlar tarixi — o‘zbek tilida, hayotiy misollar va qo‘l bilan sinab ko‘rsa bo‘ladigan interaktiv tajribalar
           bilan. Har bir bob — alohida sahifa.
         </p>
+
+        <ResumeReading chapters={CHAPTERS.map(({ n, title }) => ({ n, title }))} />
 
         <div className="mt-16 grid gap-6 md:grid-cols-2">
           {CHAPTERS.map((c) => (

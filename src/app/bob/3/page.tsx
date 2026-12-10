@@ -5,6 +5,7 @@ import { CipherDiscSection, EnigmaSection, KeysSection, RotorsSection } from "@/
 import { BombeSection, CatalogSection, DayKeySection, RejewskiSection, SchmidtSection } from "@/components/bob3/Part3";
 import { BletchleySection, SilenceSection, TuringSection, UltraSection, WarsawSection } from "@/components/bob3/Part4";
 import { Epilogue3, Footer3, Glossary3, TestSection3 } from "@/components/bob3/Part5";
+import { ReadingMemory } from "@/components/ui/ReadingMemory";
 import { ReadingProgress } from "@/components/ui/ReadingProgress";
 import { Toc } from "@/components/ui/Toc";
 import { TOC_3 } from "@/lib/toc";
@@ -19,6 +20,7 @@ export default function ChapterThreePage() {
   return (
     <>
       <ReadingProgress />
+      <ReadingMemory chapter="3" items={TOC_3} />
       <Hero3 />
       <Toc items={TOC_3} />
       <main className="mx-auto max-w-3xl px-5 pb-10 sm:px-6">

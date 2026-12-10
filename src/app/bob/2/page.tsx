@@ -5,6 +5,7 @@ import { Babbage, ColumnsStep, KasiskiStep, Silence, Weakness } from "@/componen
 import { Literature, Newspapers } from "@/components/bob2/Part3";
 import { Beale, BookCipherSection, Mystery } from "@/components/bob2/Part4";
 import { Epilogue2, Footer2, Glossary2, TestSection2 } from "@/components/bob2/Part5";
+import { ReadingMemory } from "@/components/ui/ReadingMemory";
 import { ReadingProgress } from "@/components/ui/ReadingProgress";
 import { Toc } from "@/components/ui/Toc";
 import { TOC_2 } from "@/lib/toc";
@@ -19,6 +20,7 @@ export default function ChapterTwoPage() {
   return (
     <>
       <ReadingProgress />
+      <ReadingMemory chapter="2" items={TOC_2} />
       <Hero2 />
       <Toc items={TOC_2} />
       <main className="mx-auto max-w-3xl px-5 pb-10 sm:px-6">

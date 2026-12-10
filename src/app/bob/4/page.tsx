@@ -6,6 +6,7 @@ import { GuadalcanalSection, IwoJimaSection, NaDeneSection, SaipanSection, Train
 import { AncientSection, KircherSection, RosettaSection, ScriptsSection, YoungSection } from "@/components/bob4/Part3";
 import { ChampollionSection, LegacySection, RamsesSection } from "@/components/bob4/Part4";
 import { Epilogue4, Footer4, Glossary4, TestSection4 } from "@/components/bob4/Part5";
+import { ReadingMemory } from "@/components/ui/ReadingMemory";
 import { ReadingProgress } from "@/components/ui/ReadingProgress";
 import { Toc } from "@/components/ui/Toc";
 import { TOC_4 } from "@/lib/toc";
@@ -20,6 +21,7 @@ export default function ChapterFourPage() {
   return (
     <div className={hieroFont.variable}>
       <ReadingProgress />
+      <ReadingMemory chapter="4" items={TOC_4} />
       <Hero4 />
       <Toc items={TOC_4} />
       <main className="mx-auto max-w-3xl px-5 pb-10 sm:px-6">
