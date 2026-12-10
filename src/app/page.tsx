@@ -48,6 +48,15 @@ const CHAPTERS = [
     tags: ["Colossus", "Kalit taqsimlash", "Ochiq kalit", "RSA"],
     era: "1943 — 1997",
   },
+  {
+    n: "6",
+    href: "/bob/6",
+    title: "Ancha yaxshi maxfiylik",
+    blurb:
+      "Fil Zimmermann va PGP, kuchli shifr atrofidagi siyosiy bahs, Echelon va kalit omonati, kvant kriptografiya — va kitobdan keyingi postkvant davri.",
+    tags: ["PGP", "Kalit omonati", "Kvant kalit", "Postkvant"],
+    era: "1991 — bugun",
+  },
 ];
 
 /** Kitobning bosh sahifasi: muqova va boblar ro‘yxati. */
@@ -116,11 +125,6 @@ export default function Home() {
               </span>
             </Link>
           ))}
-          <div className="flex flex-col justify-center rounded-2xl border border-dashed border-lab-3 p-7">
-            <p className="font-mono text-xs tracking-[0.25em] text-slate-500 uppercase">6-bob · tez orada</p>
-            <p className="mt-2 font-display text-2xl font-bold text-slate-400">Ancha yaxshi maxfiylik</p>
-            <p className="mt-2 font-serif text-slate-500">Fil Zimmermann va PGP, maxfiylik siyosati va buzib bo‘lmas kodni izlash.</p>
-          </div>
         </div>
 
         <p className="mx-auto mt-16 max-w-2xl text-center font-sans text-xs leading-relaxed text-slate-500">

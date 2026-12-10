@@ -12,6 +12,7 @@ izohlari, hayotiy misollar va interaktiv laboratoriyalar bilan.
 | `/bob/3` | 3-bob. Maxfiylikning mexanizatsiyasi («The Mechanization of Secrecy») |
 | `/bob/4` | 4-bob. Til to‘sig‘i («The Language Barrier»)                        |
 | `/bob/5` | 5-bob. Alisa va Bob ommaga chiqadi («Alice and Bob Go Public»)      |
+| `/bob/6` | 6-bob. Ancha yaxshi maxfiylik («Pretty Good Privacy»)               |
 
 ## Ishga tushirish
 
@@ -23,8 +24,8 @@ npm run build    # production build
 
 ## Tuzilma
 
-- `src/app/page.tsx` — bosh sahifa; `src/app/bob/1` … `src/app/bob/5` — bob sahifalari
-- `src/components/bob1/` … `src/components/bob5/` — boblar matni (Part1…) va bosh qismi (Hero)
+- `src/app/page.tsx` — bosh sahifa; `src/app/bob/1` … `src/app/bob/6` — bob sahifalari
+- `src/components/bob1/` … `src/components/bob6/` — boblar matni (Part1…) va bosh qismi (Hero)
 - `src/components/interactive/` — animatsiyali tajribalar:
   - 1-bob: mum taxtacha, ko‘rinmas siyoh, skitala, panjara shifri, Sezar diski, to‘liq saralash, kalit so‘z,
     chastotalar grafigi, shifrmatnni buzish mashg‘uloti, nullar, nomenklator, pivo bochkasi, maktub yo‘li…
@@ -41,6 +42,10 @@ npm run build    # production build
     ochiq qulf (pochta qutisi), bir tomonlama funksiyalar saralashi, soat arifmetikasi, «issiq-sovuq» darajalar
     (453^x mod 21997), ko‘paytuvchilarga ajratish poygasi, o‘yinchoq RSA, RSA-129 tarixi, shovqinli kanal (Ellis),
     bo‘yoq almashish (Diffi–Hellman), GCHQ va ochiq dunyo — ikki yo‘lak…
+  - 6-bob: bir kunlik shifrlar, taklifnoma yo‘li (qog‘oz xat va e-mail), ikki bo‘lmali konvert (RSA + IDEA), kalit uzunligi
+    va buzish vaqti, Echelon kalit so‘z filtri, brauzerdagi qulf (HTTPS), kalit omonati (Clipper), siyosat mayatnigi,
+    ishonch tarmog‘i, «buzilmas» shifrlar qabristoni, BB84 kvant kaliti, optik toladagi fotonlar, shovqinli tenglamalar
+    (LWE, postkvant) va to‘rt topshiriqli kodbuzar sinovi…
 - `src/components/ui/` — umumiy komponentlar (ChapterHero, Section, Lab, Callout, Term, mundarija, progress, ChapterNav);
   `ChapterHero` uchib yuruvchi belgilarni `glyphs` orqali almashtirishga imkon beradi
 - `src/lib/cipher.ts` — shifrlash yordamchi funksiyalari (Sezar, Vijener, Morze…);
